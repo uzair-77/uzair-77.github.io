@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Uzair Ghous Ali, FPGA and hardware engineer</title>
+<meta name="description" content="Syed Uzair Ghous Ali builds FPGA systems for camera data and edge AI. Guest researcher at CITEC, Bielefeld University, and hardware engineer at MSTronix.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Syed Uzair Ghous Ali, home"><svg viewBox="0 0 64 64" aria-hidden="true">  <g fill="none" stroke="#16233A" stroke-linejoin="miter">
+    <path d="M14 4H60V60H4V14Z" stroke-width="3"/>
+    <path d="M28 18H16L12 22V26L16 30H24L28 34V42L24 46H12" stroke-width="5" stroke-linecap="square"/>
+    <path d="M36 18V42L40 46H48L52 42V18" stroke-width="5" stroke-linecap="square"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphNDczMjQwNi0zZWQ3LTRmZWQtOTU3My00NDI5MWY4MTA2MTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDIRoaq60He6sBza2B+c318AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYjJkNTU4Ny0xOTZhLTRiNTYtOTRmYy1kNjQ4OGIxNmY1ZGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNod2g+gheew/Q0ENb/7mbe0QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggiAoH95WJnimrNu/b948eFzNrSeAwAp6X07Mhu6QnL8OkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLqqIt5M4X+1keYfMPpEC3MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHm3c+8mhNBx3XHOCBZ6njBxvoDTO1mAgpMkRTtzWKo4ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQHfZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE0NzMyNDA2LTNlZDctNGZlZC05NTczLTQ0MjkxZjgxMDYxNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJiY2JhNWQ4LWViMWEtNDBmZi05ZWZjLThkYWVmZDlkMmQyOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCICgf3lYmeKas279v3jx4XM2tJ4DACnpfTsyG7pCcvw6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggoyXn154uH31fU+fX4Hl6E8oi4erApunv/krhvG86UaGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwgXnS15qIdCF8pUoKhXFRkV+O5vf99ErQ2b/bfvi1cd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDDE/b5Mjftrx2681Nd9n6290ga1/56QsrNgEqe78n562VeCoo8ToxoI264t7BNaKXjab57QS6Y/0sJSB5Zs1K0=</c2pa:manifest></metadata></svg><span>Syed Uzair</span></a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#publication">Publication</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1>Syed Uzair Ghous Ali</h1>
+  <div class="hero-grid">
+    <div>
+      <p class="role">Hardware engineer, FPGA and RTL design, Lahore, Pakistan</p>
+      <p class="intro">I build FPGA systems that move camera data through hardware and run neural networks on it. I am a guest researcher in Prof. Jens Hagemeyer&#x27;s Heterogeneous and Reconfigurable Systems group at CITEC, Bielefeld University, and a hardware engineer at MSTronix in Germany. I am applying for MS programs that start in 2027.</p>
+      <p class="actions"><a class="btn" href="cv/Syed_Uzair_Ghous_Ali_CV.pdf">Download CV (PDF)</a><a href="mailto:uzairghous.ali@gmail.com">uzairghous.ali@gmail.com</a></p>
+    </div>
+    <div class="interests">
+      <h2>Research interests</h2>
+      <ul><li>Hardware acceleration on FPGAs, from the camera interface to the DPU</li><li>Real-time video and image processing in RTL</li><li>RISC-V processors and SoCs on open-source FPGA tools</li><li>Design verification with UVM and SystemVerilog</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="sec-head"><h2 id="work-h">Selected work</h2>
+    <p class="hint">Each project is listed by the chip or board it runs on. Pick one to read about it.</p>
+    <p class="rail-nav"><button type="button" class="prev" aria-label="Scroll the list left">Previous</button><button type="button" class="next" aria-label="Scroll the list right">Next</button></p>
+  </div>
+  <div class="rail" role="tablist" aria-label="Selected projects">
+    <button class="part" role="tab" id="tab-versal-yolo" aria-controls="p-versal-yolo" aria-selected="true" tabindex="0"><span class="num">TE0955</span><span class="cap">INT8 object detection on Versal AI Edge</span></button><button class="part" role="tab" id="tab-kv260" aria-controls="p-kv260" aria-selected="false" tabindex="-1"><span class="num">KV260</span><span class="cap">AI smart camera on AMD Kria KV260</span></button><button class="part" role="tab" id="tab-versal-ref" aria-controls="p-versal-ref" aria-selected="false" tabindex="-1"><span class="num">Versal</span><span class="cap">Versal AI Edge camera and DPU reference designs</span></button><button class="part" role="tab" id="tab-bolt" aria-controls="p-bolt" aria-selected="false" tabindex="-1"><span class="num">XCAU15P</span><span class="cap">M.2 FPGA accelerator card, DDR4 and PCIe</span></button><button class="part" role="tab" id="tab-agilex" aria-controls="p-agilex" aria-selected="false" tabindex="-1"><span class="num">A5ED013B</span><span class="cap">Agilex 5 edge platform: chip, power and PCB planning</span></button><button class="part" role="tab" id="tab-sobel-fast" aria-controls="p-sobel-fast" aria-selected="false" tabindex="-1"><span class="num">XC7Z020</span><span class="cap">Real-time Sobel and FAST-9 on Zynq</span></button><button class="part" role="tab" id="tab-litex-soc" aria-controls="p-litex-soc" aria-selected="false" tabindex="-1"><span class="num">ECP5</span><span class="cap">Linux-capable RISC-V SoC in LiteX</span></button><button class="part" role="tab" id="tab-rv32i" aria-controls="p-rv32i" aria-selected="false" tabindex="-1"><span class="num">RV32I</span><span class="cap">RISC-V processor, single-cycle and 5-stage</span></button><button class="part" role="tab" id="tab-gdsii" aria-controls="p-gdsii" aria-selected="false" tabindex="-1"><span class="num">65 nm</span><span class="cap">RTL to GDSII on TSMC 65 nm</span></button><button class="part" role="tab" id="tab-fosssc" aria-controls="p-fosssc" aria-selected="false" tabindex="-1"><span class="num">FOSSSC</span><span class="cap">Open-source chip design cluster</span></button>
+  </div>
+  <div class="panels">
+    
+<article class="panel" role="tabpanel" id="p-versal-yolo" aria-labelledby="tab-versal-yolo" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">TE0955</p>
+    <h3>INT8 object detection on Versal AI Edge</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix with CITEC, Bielefeld University</dd></div>
+      <div><dt>When</dt><dd>Nov 2026 to now</dd></div>
+      <div><dt>Status</dt><dd>In progress</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">I am measuring INT8 YOLO object detection on the AMD Versal AI Edge VE2302 and comparing it with the Kria KV260 and the Jetson Orin Nano, with the same models and the same test rules on each board. My own part is HLS pre- and post-processing blocks in the programmable logic next to the DPU, because the CPU side of the pipeline often takes as long as the DPU.</p>
+    <ul class="points"><li>Brought up the Trenz TE0955 board with our own PetaLinux image and DPU build (AMD&#x27;s DPUCV2DX8G IP, migrated from an earlier Versal design). AMD&#x27;s ResNet50 reference model runs on it.</li><li>Found the A72 cores running at about 477 MHz, well below the clock the system reported, and set them to 958 MHz through the device tree, inside AMD&#x27;s limit for this speed grade.</li><li>Set up the test method with the team: 100 warm-up and 800 measured frames, 5 runs per model, latency split into read, pre-processing, inference, decode and NMS, and accuracy on all 5,000 COCO val2017 images.</li><li>Next: YOLO runs on all three boards, the PL blocks, power and energy measurement, and the paper.</li></ul>
+    <p class="tools"><span>Tools</span> Vivado, PetaLinux, Vitis AI 3.5, Vitis HLS, C++, Python</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-kv260" aria-labelledby="tab-kv260" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">KV260</p>
+    <h3>AI smart camera on AMD Kria KV260</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix</dd></div>
+      <div><dt>When</dt><dd>Nov 2026</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">I rebuilt AMD&#x27;s Smart Camera reference design from source and ran it live on the board: an AR1335 camera and AP1302 ISP over MIPI CSI-2, a DPU for object detection, and H.264 video over RTSP. The design is AMD&#x27;s. The build, the models and the measurements are mine.</p>
+    <ul class="points"><li>Rebuilt the design on a Linux server with timing met (WNS +0.016 ns) and packaged my own firmware for the board.</li><li>Compiled three quantized models (SSDLite MobileNetV2, SSD Inception v2, YOLOv4) with Vitis AI in Docker. On the DPU alone they ran at 128, 36 and 10.6 fps.</li><li>Measured about 30 fps live at 1080p for the two SSD models, 6.8 to 8.9 W board power with AI running, and 0.11 s median pipeline latency.</li><li>Found why YOLOv4 ran at only 0.66 fps live: the GStreamer latency tracer showed 99 ms per frame against a 33 ms camera frame, so frames waited about 1.8 s in queues.</li></ul>
+    <p class="tools"><span>Tools</span> Vivado 2022.1, Vitis AI 2.5, DPU B3136, GStreamer, Docker, MIPI CSI-2</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-versal-ref" aria-labelledby="tab-versal-ref" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">Versal</p>
+    <h3>Versal AI Edge camera and DPU reference designs</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix and CITEC</dd></div>
+      <div><dt>When</dt><dd>Sep to Nov 2026</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">Before the board arrived, I rebuilt and ported AMD and Trenz reference designs for a camera to object detection pipeline on the Versal AI Edge. These are reference designs, rebuilt and studied, not designed from scratch.</p>
+    <ul class="points"><li>Rebuilt AMD&#x27;s 4-lane MIPI CSI-2 RX example (PG232) in Vivado 2025.2: RAW10 at 1440 Mbps per lane, 6.4 Gbps of pipeline bandwidth, WNS +0.581 ns.</li><li>Ported Trenz&#x27;s 2-lane VE2302 design headless in Vivado 2024.2 (WNS +1.525 ns) and packaged it as a one-file Tcl rebuild, which the team adopted as its standard.</li><li>Built a DPU hardware platform (DPUCV2DX8G at 250 MHz) on the VE2302 with timing met at WNS +0.617 ns.</li><li>Found a DDR4 mismatch in the board files and replaced it with verified settings (x16 DDR4-3200, 8 GB).</li></ul>
+    <p class="tools"><span>Tools</span> Vivado 2023.2 to 2025.2, PetaLinux, Vitis, Tcl, Git</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-bolt" aria-labelledby="tab-bolt" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">XCAU15P</p>
+    <h3>M.2 FPGA accelerator card, DDR4 and PCIe</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix</dd></div>
+      <div><dt>When</dt><dd>Aug 2026</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">MSTronix Bolt is an M.2 accelerator card built on the AMD Artix UltraScale+ XCAU15P. I set up its memory and host interfaces so the PCB team could lay out the board.</p>
+    <ul class="points"><li>Configured and built the DDR4 MIG (2 Micron x16 parts, 32-bit, 4 GB) and the PCIe Gen3 x2 endpoint hard IP in Vivado 2025.2.</li><li>Ran DDR4 at 1866 MT/s after finding that 2400 MT/s is blocked by the DCI cascade limit on this package.</li><li>Closed timing at WNS +0.899 ns with about 15% of the LUTs used, which leaves about 85% for accelerator logic.</li><li>Delivered the 70-pin DDR4 and 11-pin PCIe pinouts to the PCB team and a worst-case power figure of 8.607 W.</li></ul>
+    <p class="tools"><span>Tools</span> Vivado 2025.2, MIG, PCIe hard IP, XDC, Xilinx PDM</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-agilex" aria-labelledby="tab-agilex" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">A5ED013B</p>
+    <h3>Agilex 5 edge platform: chip, power and PCB planning</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix</dd></div>
+      <div><dt>When</dt><dd>Aug to Sep 2026</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">I chose the FPGA for an edge AI board and planned its power and PCB, ending with the Altera Agilex 5 A5ED013B in a 16 x 16 mm package.</p>
+    <ul class="points"><li>Compared 4 FPGAs (Efinix Ti375, AMD AU15P, Agilex 3, Agilex 5) on 17 points and fixed 6 errors in the comparison data.</li><li>Compared the packages ball by ball in Python: only 7 of 896 balls differ between Agilex 3 and Agilex 5, so I proposed a zero-ohm jumper path between them.</li><li>Made the full power estimate in Altera&#x27;s PTC (4.904 W) and mapped 34 power rails into 12 PCB planes.</li><li>Wrote an 11-page PCB routing guide covering HDI vias, a 12-layer stack-up and impedance targets.</li></ul>
+    <p class="tools"><span>Tools</span> Quartus Prime Pro, Altera PTC, Python</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-sobel-fast" aria-labelledby="tab-sobel-fast" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">XC7Z020</p>
+    <h3>Real-time Sobel and FAST-9 on Zynq</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>MSTronix and CITEC, Bielefeld University</dd></div>
+      <div><dt>When</dt><dd>2026</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">Two image processing blocks written in SystemVerilog and placed inside a VDMA video pipeline, running at one pixel per clock on 640 x 480 frames.</p>
+    <ul class="points"><li>Sobel edge filter with line buffers, two 3 x 3 kernels and an AXI4-Stream skid buffer. Timing closed at WNS +2.827 ns (139.4 MHz max). Built on the ZedBoard and on the Zybo Z7-20.</li><li>FAST-9 corner detector, fully unrolled, with a 7 x 7 window built from 6 line-buffer BRAMs. Timing closed at WNS +2.992 ns (142.7 MHz max).</li><li>An AXI-Lite register selects the input (test pattern or live VDMA frames), and a board button switches between 4 display modes.</li><li>Wrote a scrolling test pattern generator (checkerboard and stripes) as the test source.</li></ul>
+    <p class="tools"><span>Tools</span> SystemVerilog, Vivado, AXI4-Stream, AXI VDMA, ZedBoard, Zybo Z7-20</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-litex-soc" aria-labelledby="tab-litex-soc" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">ECP5</p>
+    <h3>Linux-capable RISC-V SoC in LiteX</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>Final year project, Namal University, with NECOP</dd></div>
+      <div><dt>When</dt><dd>Oct 2024 to May 2025</dd></div>
+      <div><dt>Status</dt><dd>Second best FYP of the batch</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">A RISC-V SoC that boots Linux, built only with open-source FPGA tools on Lattice ECP5 boards. Team: Syed Uzair Ghous Ali, Muhammad Ramzan, Anousha Malik. Supervisor Dr. Tassadaq Hussain, co-supervisor Dr. Haroon Waris.</p>
+    <ul class="points"><li>Built the SoC in LiteX around a VexRiscv core on a 32-bit Wishbone bus, with UART, SPI, I2C, GPIO and SDRAM.</li><li>Booted Linux on the Colorlight i9 and used the iCESugar Pro for SoC builds and BIOS boot.</li><li>Used Yosys and NextPNR for the whole flow, with no vendor tools.</li><li>At CAID, led a team of 10 junior research assistants on the same RISC-V SoC work with PicoRV32 and VexRiscv.</li></ul>
+    <p class="tools"><span>Tools</span> LiteX, Python, Yosys, NextPNR, VexRiscv, Colorlight i9, iCESugar Pro</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-rv32i" aria-labelledby="tab-rv32i" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">RV32I</p>
+    <h3>RISC-V processor, single-cycle and 5-stage</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>CAID, Namal University, and NUST Chip Design Centre</dd></div>
+      <div><dt>When</dt><dd>2024 to 2025</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">A 32-bit RISC-V core written from scratch in SystemVerilog, first as a single-cycle design and then as a 5-stage pipeline.</p>
+    <ul class="points"><li>Implemented all 47 RV32I instructions with data forwarding and hazard detection in the pipelined version.</li><li>Tested it with GCC-compiled programs on the Nexys A7 at 50 MHz.</li><li>The pipeline gave 5 times the throughput of the single-cycle design.</li><li>Later wired a memory-mapped UART into the datapath and verified the core with a UVM testbench (both in the archive below).</li></ul>
+    <p class="tools"><span>Tools</span> SystemVerilog, Vivado, Nexys A7, RISC-V GCC</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-gdsii" aria-labelledby="tab-gdsii" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">65 nm</p>
+    <h3>RTL to GDSII on TSMC 65 nm</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>NUST Chip Design Centre</dd></div>
+      <div><dt>When</dt><dd>2025</dd></div>
+      <div><dt>Status</dt><dd>Done</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">At NCDC I was 1 of 44 trainees picked from 1,700 applicants. There I took a RISC-V processor, an 8-bit ALU and a 4-bit counter through the full ASIC flow on TSMC 65 nm.</p>
+    <ul class="points"><li>Synthesis in Cadence Genus, then floorplanning, placement, clock tree synthesis and routing in Innovus.</li><li>Placed memory macros and I/O pads, then ran DRC and LVS checks.</li><li>Closed timing with zero setup and hold violations and checked the netlist with gate-level simulation in Xcelium.</li><li>Automated the flow with Tcl scripts.</li></ul>
+    <p class="tools"><span>Tools</span> Cadence Genus, Innovus, Xcelium, Tcl, TSMC 65 nm</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-fosssc" aria-labelledby="tab-fosssc" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">FOSSSC</p>
+    <h3>Open-source chip design cluster</h3>
+    <dl class="meta">
+      <div><dt>Where</dt><dd>CAID, Namal University</dd></div>
+      <div><dt>When</dt><dd>2023 to 2024</dd></div>
+      <div><dt>Status</dt><dd>Published, IEEE ICET 2024</dd></div>
+    </dl>
+  </div>
+  <div class="panel-body">
+    <p class="lede">A shared HPC cluster that gives students the full open-source flow for digital design: RTL, synthesis, verification and software. I helped build it as a junior research assistant, and the work became the FOSSSC paper.</p>
+    <ul class="points"><li>Set up support for about 40 FPGA boards and several open RISC-V soft cores (PicoRV32, VexRiscv, Ibex, SERV).</li><li>Documented the path from core description (FuseSoC) through synthesis (Yosys) to bitstream and board.</li><li>The paper was presented in a community session at the AI for Good Global Summit in Geneva in July 2026.</li></ul>
+    <p class="tools"><span>Tools</span> Yosys, OpenROAD, Verilator, FuseSoC, Linux</p>
+  </div>
+  
+</article>
+  </div>
+</section>
+
+<section class="archive" id="archive" aria-labelledby="arch-h">
+  <div class="sec-head"><h2 id="arch-h">More projects</h2>
+    <p class="hint">Smaller builds, verification work and teaching material. <span class="count" aria-live="polite"></span></p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects by field"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="fpga">FPGA and video</button><button type="button" aria-pressed="false" data-f="ai">Edge AI</button><button type="button" aria-pressed="false" data-f="riscv">RISC-V and SoC</button><button type="button" aria-pressed="false" data-f="dv">Verification</button><button type="button" aria-pressed="false" data-f="embedded">Embedded and control</button><button type="button" aria-pressed="false" data-f="research">Research and teaching</button></div>
+  <ul class="list">
+<li class="row" data-tags="fpga">
+  <h3>VDMA frame buffer pipeline with VGA and HDMI output</h3>
+  <p class="where">MSTronix and CITEC<br><span>ZedBoard</span></p>
+  <p class="text">The ARM core writes frames to DDR and AXI VDMA streams them out through VGA and through the ADV7511 HDMI chip. 2.215 ns slack at 100 MHz, 12% LUT. Booted from SD card after JTAG failed.</p>
+</li>
+<li class="row" data-tags="fpga">
+  <h3>VGA colour bar generator in pure logic</h3>
+  <p class="where">MSTronix and CITEC<br><span>ZedBoard</span></p>
+  <p class="text">24-bit AXI4-Stream colour bars at 640 x 480 from fabric only. The processor gives the clock and nothing else. Fixed a missing AXI clock connection. WNS about 32 ns.</p>
+</li>
+<li class="row" data-tags="fpga">
+  <h3>AXI4-Stream video pipeline</h3>
+  <p class="where">MSTronix and CITEC<br><span>Zynq-7000</span></p>
+  <p class="text">VGA timing generator moved from VHDL to SystemVerilog, video to AXI4-Stream conversion, RGB to YCbCr, chroma subsampling and Bayer demosaicing. A PPM image injection setup drives real images through simulation.</p>
+</li>
+<li class="row" data-tags="fpga">
+  <h3>HLS video IP: frame generator and crop engine</h3>
+  <p class="where">MSTronix<br><span>Zynq-7000</span></p>
+  <p class="text">Two Vivado HLS blocks in C++ with correct TUSER and TLAST signalling, converted to RTL and checked in simulation.</p>
+</li>
+<li class="row" data-tags="fpga embedded">
+  <h3>HDMI output with resolution switching</h3>
+  <p class="where">MSTronix<br><span>Zynq-7000</span></p>
+  <p class="text">Bare-metal C drivers control the test pattern generator while the VTC and clock change resolution.</p>
+</li>
+<li class="row" data-tags="fpga">
+  <h3>UART transceiver from RTL to board</h3>
+  <p class="where">NUST Chip Design Centre<br><span>Basys 3, Nexys A7</span></p>
+  <p class="text">8N1 transmitter and receiver with a 2-flop synchronizer, mid-bit sampling and framing-error detection. Bring-up found three RTL bugs and a TX/RX pin swap.</p>
+</li>
+<li class="row" data-tags="fpga">
+  <h3>SPI and I2C controllers</h3>
+  <p class="where">NUST Chip Design Centre<br><span>Nexys A7, Zybo Z7-20</span></p>
+  <p class="text">SPI master and slave with RAM, and a multi-slave I2C controller, checked on hardware with a logic analyzer.</p>
+</li>
+<li class="row" data-tags="riscv">
+  <h3>Cache hierarchy in SystemVerilog</h3>
+  <p class="where">NUST Chip Design Centre<br><span>FPGA</span></p>
+  <p class="text">Direct-mapped, set-associative and fully associative caches with LRU replacement, compared on hit and miss rates.</p>
+</li>
+<li class="row" data-tags="riscv">
+  <h3>Cache simulator in C</h3>
+  <p class="where">NUST Chip Design Centre<br><span>Software</span></p>
+  <p class="text">Configurable set-associative cache with LRU eviction that replays memory traces. Matched the reference simulator on every trace (48 of 48).</p>
+</li>
+<li class="row" data-tags="riscv">
+  <h3>Memory-mapped UART in the RISC-V datapath</h3>
+  <p class="where">NUST Chip Design Centre<br><span>Simulation</span></p>
+  <p class="text">A store to one address sends a byte and a load from the next returns the busy flag. Checked in waveforms.</p>
+</li>
+<li class="row" data-tags="riscv">
+  <h3>Two-pass RISC-V assembler</h3>
+  <p class="where">NUST Chip Design Centre<br><span>C</span></p>
+  <p class="text">RV32I assembler in C with hex and binary output. Passed all 5 official test sets.</p>
+</li>
+<li class="row" data-tags="riscv research">
+  <h3>Graphical RISC-V simulator</h3>
+  <p class="where">Personal project<br><span>Python</span></p>
+  <p class="text">A teaching tool in the style of Ripes, with pipeline view, single stepping and live memory state.</p>
+</li>
+<li class="row" data-tags="embedded riscv">
+  <h3>RISC-V BLDC motor controller</h3>
+  <p class="where">CAID, Namal University<br><span>CH32V003</span></p>
+  <p class="text">Team project for fan makers in Gujrat. I worked on hardware selection, RTL and system testing. Hall sensors, PWM and timer-driven commutation. Shown at PINTECH EXPO 2025.</p>
+</li>
+<li class="row" data-tags="dv riscv">
+  <h3>UVM testbench for a 5-stage RISC-V core</h3>
+  <p class="where">NUST Chip Design Centre<br><span>UVM</span></p>
+  <p class="text">Agent, scoreboard and coverage, with a reference model that checks the register file. Constrained-random tests for hazards and forwarding.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>UVM testbench for the YAPP packet router</h3>
+  <p class="where">NUST Chip Design Centre<br><span>UVM</span></p>
+  <p class="text">HBUS, clock and reset, and 3 channel UVCs around the router. A stress test sends 88 packets with 20% bad parity and an illegal address.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>UVM register model for the router</h3>
+  <p class="where">NUST Chip Design Centre<br><span>UVM RAL</span></p>
+  <p class="text">Register model generated from IP-XACT, reset checks and a walking-ones test on a 256-word memory. An injected error was caught.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>UVM environment for an AXI4-Lite slave</h3>
+  <p class="where">NECOP<br><span>UVM, SVA</span></p>
+  <p class="text">Read and write sequences with SVA assertions on every handshake, and coverage across address regions and error responses.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>UVM environment for an AXI4 slave memory</h3>
+  <p class="where">NUST Chip Design Centre<br><span>UVM, SVA</span></p>
+  <p class="text">FIXED, INCR and WRAP bursts with legal-burst constraints and random back-pressure, a byte-level scoreboard, and coverage checked by injecting bugs.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>UVM environment for an SPI master</h3>
+  <p class="where">NUST Chip Design Centre<br><span>UVM</span></p>
+  <p class="text">Constrained-random tests over SPI modes 0 and 3, data values and transfer lengths.</p>
+</li>
+<li class="row" data-tags="dv">
+  <h3>FIFO verification plan and testbench</h3>
+  <p class="where">NUST Chip Design Centre<br><span>Xcelium</span></p>
+  <p class="text">A 9-case plan run on three FIFO designs at three widths. Found and root-caused real bugs in two of the three.</p>
+</li>
+<li class="row" data-tags="embedded fpga">
+  <h3>Closed-loop PID controller on Zynq</h3>
+  <p class="where">Personal project<br><span>Zynq</span></p>
+  <p class="text">PID control written in VHDL, with MPU6050 feedback over I2C and PWM drive to the motor.</p>
+</li>
+<li class="row" data-tags="embedded">
+  <h3>IoT energy meter</h3>
+  <p class="where">CAID, Namal University<br><span>ESP32</span></p>
+  <p class="text">Voltage and current from an ACS712 sensor, sent over MQTT to a live dashboard.</p>
+</li>
+<li class="row" data-tags="research ai">
+  <h3>Vision transformer detection on Kria, FYP supervision</h3>
+  <p class="where">UET Lahore<br><span>KV260</span></p>
+  <p class="text">Defined the design and toolchain for a student team (RT-DETR, Vitis AI 3.5, BDD100K) and wrote the proposal and a 4-task Vivado lab manual.</p>
+</li>
+<li class="row" data-tags="research fpga">
+  <h3>SystemVerilog and Vivado training labs</h3>
+  <p class="where">MSTronix<br><span>Basys 3</span></p>
+  <p class="text">A 14-page guide with 3 complete labs, each with RTL, testbench and constraints.</p>
+</li></ul>
+</section>
+
+<section class="exp" id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <ul class="list dated">
+<li class="row">
+  <p class="when">Feb 2026 to now</p>
+  <div><h3>Guest Researcher</h3><p class="org">CITEC, Bielefeld University, Germany, remote</p><p>Heterogeneous and Reconfigurable Systems group, Prof. Jens Hagemeyer. Hardware acceleration for multi-camera video on Zynq and Versal AI Edge.</p></div>
+</li>
+<li class="row">
+  <p class="when">Jan 2026 to now</p>
+  <div><h3>Hardware Engineer</h3><p class="org">MSTronix UG, Wiehl, Germany, hybrid</p><p>FPGA work for embedded and accelerator hardware on AMD Artix UltraScale+, Zynq, Kria and Versal, and Altera Agilex 5.</p></div>
+</li>
+<li class="row">
+  <p class="when">Jul to Dec 2025</p>
+  <div><h3>Design Verification Trainee</h3><p class="org">NUST Chip Design Centre, Islamabad</p><p>1 of 44 trainees from 1,700 applicants. RISC-V design, UVM testbenches and an RTL to GDSII flow on TSMC 65 nm.</p></div>
+</li>
+<li class="row">
+  <p class="when">Jul to Sep 2025</p>
+  <div><h3>Hardware Design Trainee</h3><p class="org">NECOP, Islamabad, hybrid</p><p>UVM environment for an AXI4-Lite slave with SVA assertions, and support for ASIC verification labs.</p></div>
+</li>
+<li class="row">
+  <p class="when">Jun 2024 to May 2025</p>
+  <div><h3>FPGA and Hardware Support Trainee</h3><p class="org">Techohub Systems, Lahore, part-time</p><p>Set up and debugged FPGA boards from several vendors for universities across Pakistan.</p></div>
+</li>
+<li class="row">
+  <p class="when">May 2023 to Jun 2025</p>
+  <div><h3>Junior Research Assistant, then Lead from Jul 2024</h3><p class="org">CAID, Namal University, Mianwali</p><p>Led a team of 10 on RISC-V SoC work, co-authored the FOSSSC paper, and helped run 7 international summer schools and conferences.</p></div>
+</li></ul>
+</section>
+
+<section class="edu" id="education" aria-labelledby="edu-h">
+  <h2 id="edu-h">Education</h2>
+  <ul class="list dated">
+<li class="row">
+  <p class="when">Nov 2021 to Jun 2025</p>
+  <div><h3>B.S. Electrical Engineering</h3><p class="org">Namal University, Mianwali</p><p>CGPA 3.03 of 4.0, ranked 6th in class. Merit scholarship. Final year project on a RISC-V SoC with open-source tools, awarded second best in the batch. Courses: Digital Logic Design, Digital System Design, Computer Architecture, Embedded Systems, Digital Signal Processing.</p></div>
+</li>
+<li class="row">
+  <p class="when">Jul to Dec 2025</p>
+  <div><h3>Chip Design Verification training</h3><p class="org">NUST Chip Design Centre, Islamabad</p><p>SystemVerilog, UVM, RISC-V assembly, computer architecture, scripting for EDA tools and physical design.</p></div>
+</li></ul>
+</section>
+
+<section class="pub" id="publication" aria-labelledby="pub-h">
+  <h2 id="pub-h">Publication</h2>
+  <p class="cite"><span class="ptitle">FOSSSC: A Free, Open-Source Software Stack Cluster for Digital System Design.</span> T. Hussain, A. Haider, <strong>S. U. G. Ali</strong>, D. Mazhar, E. Ayguadé Parra. IEEE International Conference on Emerging Technologies (ICET), November 2024. <a href="https://doi.org/10.1109/ICET63392.2024.10935114">doi:10.1109/ICET63392.2024.10935114</a></p>
+  <p class="note">Presented in a community session at the AI for Good Global Summit, Geneva, July 2026.</p>
+</section>
+
+<section class="honors" aria-labelledby="hon-h">
+  <h2 id="hon-h">Honors and certificates</h2>
+  <ul class="list dated"><li class="row"><p class="when">2021</p><p>Namal merit scholarship, ranked 3rd of 10 fully funded scholars from more than 4,500 applicants</p></li><li class="row"><p class="when">2025</p><p>Second best final year project, BS Electrical Engineering batch</p></li><li class="row"><p class="when">2025</p><p>Selected for NUST Chip Design Centre training, 1 of 44 from 1,700 applicants</p></li><li class="row"><p class="when">Nov 2025</p><p>Registered Electrical Engineer, Pakistan Engineering Council</p></li><li class="row"><p class="when">Jan 2026</p><p>Micro1 Certified Hardware FPGA Engineer</p></li><li class="row"><p class="when">Jul 2026</p><p>Hardware Description Languages for FPGA Design, University of Colorado Boulder (Coursera)</p></li><li class="row"><p class="when">2026</p><p>English: IELTS Academic 6.5 and EF SET C2</p></li></ul>
+</section>
+
+<section class="skills" aria-labelledby="sk-h">
+  <h2 id="sk-h">Skills</h2>
+  <dl><div><dt>Languages</dt><dd>SystemVerilog, Verilog, VHDL, C, C++, Python, Tcl, Bash, RISC-V assembly</dd></div><div><dt>Design and verification</dt><dd>RTL design, UVM, SVA, HLS, timing closure, static timing analysis</dd></div><div><dt>Tools</dt><dd>Vivado, Vitis, Vitis AI, Vivado HLS, Quartus Prime, Cadence Genus, Innovus and Xcelium, Yosys, NextPNR, LiteX, GTKWave, Git</dd></div><div><dt>Boards</dt><dd>Zynq-7000 (ZedBoard, Zybo Z7-20), Artix-7 (Nexys A7, Basys 3), Artix UltraScale+, Zynq UltraScale+ (Kria KV260), Versal AI Edge, Agilex 5, iCESugar Pro, Colorlight i9</dd></div><div><dt>Interfaces</dt><dd>AXI4, AXI4-Lite, AXI4-Stream, PCIe, DDR4, MIPI CSI-2, UART, SPI, I2C</dd></div></dl>
+  <p class="outside">Outside engineering, I co-founded the Global Shapers Okara Hub of the World Economic Forum and have been its curator since June 2026. We connect students in my home town with engineering opportunities.</p>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <h2 id="ct-h">Contact</h2>
+  <p class="big"><a href="mailto:uzairghous.ali@gmail.com">uzairghous.ali@gmail.com</a></p>
+  <p class="links"><a href="https://github.com/uzair-77">GitHub</a><a href="https://www.linkedin.com/in/syed-uzair-gillani/">LinkedIn</a><a href="cv/Syed_Uzair_Ghous_Ali_CV.pdf">CV (PDF)</a></p>
+</section>
+</main>
+
+<footer class="foot"><p>Syed Uzair Ghous Ali, Lahore, Pakistan. Last updated December 2026.</p></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
