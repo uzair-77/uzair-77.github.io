@@ -80,19 +80,19 @@ section > h2, .sec-head h2 {
 }
 .rail-nav button:hover, .filters button:hover { border-color: var(--ink); }
 .rail {
-  display: flex; gap: clamp(20px, 3vw, 44px); overflow-x: auto; scroll-snap-type: x mandatory;
+  display: flex; gap: clamp(28px, 3.5vw, 52px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
   margin-top: 36px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); scrollbar-width: thin;
 }
 .part {
   flex: none; scroll-snap-align: start; background: none; border: 0; padding: 0 0 14px;
-  text-align: left; cursor: pointer; color: var(--mute); font: inherit; max-width: 15ch;
+  text-align: left; cursor: pointer; color: var(--mute); font: inherit;
   border-bottom: 3px solid transparent; margin-bottom: -7px;
 }
 .part .num {
   display: block; font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.95;
   font-variation-settings: "wdth" 62; white-space: nowrap;
 }
-.part .cap { display: block; font-size: 14px; line-height: 1.35; margin-top: 8px; }
+.part .cap { display: block; font-size: 14px; line-height: 1.35; margin-top: 8px; max-width: 17ch; }
 .part:hover, .part[aria-selected="true"] { color: var(--ink); }
 .part[aria-selected="true"] { border-bottom-color: var(--accent); }
 .part[aria-selected="true"] .cap { color: var(--soft); }
