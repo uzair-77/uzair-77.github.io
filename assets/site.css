@@ -80,7 +80,7 @@ section > h2, .sec-head h2 {
 }
 .rail-nav button:hover, .filters button:hover { border-color: var(--ink); }
 .rail {
-  display: flex; gap: clamp(28px, 3.5vw, 52px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  display: flex; align-items: flex-start; gap: clamp(28px, 3.5vw, 52px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
   margin-top: 36px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); scrollbar-width: thin;
 }
 .part {
