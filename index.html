@@ -48,27 +48,10 @@
     <p class="rail-nav"><button type="button" class="prev" aria-label="Scroll the list left">Previous</button><button type="button" class="next" aria-label="Scroll the list right">Next</button></p>
   </div>
   <div class="rail" role="tablist" aria-label="Selected projects">
-    <button class="part" role="tab" id="tab-versal-yolo" aria-controls="p-versal-yolo" aria-selected="true" tabindex="0"><span class="num">TE0955</span><span class="cap">INT8 object detection on Versal AI Edge</span></button><button class="part" role="tab" id="tab-kv260" aria-controls="p-kv260" aria-selected="false" tabindex="-1"><span class="num">KV260</span><span class="cap">AI smart camera on AMD Kria KV260</span></button><button class="part" role="tab" id="tab-versal-ref" aria-controls="p-versal-ref" aria-selected="false" tabindex="-1"><span class="num">Versal</span><span class="cap">Versal AI Edge camera and DPU reference designs</span></button><button class="part" role="tab" id="tab-bolt" aria-controls="p-bolt" aria-selected="false" tabindex="-1"><span class="num">XCAU15P</span><span class="cap">M.2 FPGA accelerator card, DDR4 and PCIe</span></button><button class="part" role="tab" id="tab-agilex" aria-controls="p-agilex" aria-selected="false" tabindex="-1"><span class="num">A5ED013B</span><span class="cap">Agilex 5 edge platform: chip, power and PCB planning</span></button><button class="part" role="tab" id="tab-sobel-fast" aria-controls="p-sobel-fast" aria-selected="false" tabindex="-1"><span class="num">XC7Z020</span><span class="cap">Real-time Sobel and FAST-9 on Zynq</span></button><button class="part" role="tab" id="tab-litex-soc" aria-controls="p-litex-soc" aria-selected="false" tabindex="-1"><span class="num">ECP5</span><span class="cap">Linux-capable RISC-V SoC in LiteX</span></button><button class="part" role="tab" id="tab-rv32i" aria-controls="p-rv32i" aria-selected="false" tabindex="-1"><span class="num">RV32I</span><span class="cap">RISC-V processor, single-cycle and 5-stage</span></button><button class="part" role="tab" id="tab-gdsii" aria-controls="p-gdsii" aria-selected="false" tabindex="-1"><span class="num">65 nm</span><span class="cap">RTL to GDSII on TSMC 65 nm</span></button><button class="part" role="tab" id="tab-fosssc" aria-controls="p-fosssc" aria-selected="false" tabindex="-1"><span class="num">FOSSSC</span><span class="cap">Open-source chip design cluster</span></button>
+    <button class="part" role="tab" id="tab-kv260" aria-controls="p-kv260" aria-selected="true" tabindex="0"><span class="num">KV260</span><span class="cap">AI smart camera on AMD Kria KV260</span></button><button class="part" role="tab" id="tab-versal-ref" aria-controls="p-versal-ref" aria-selected="false" tabindex="-1"><span class="num">Versal</span><span class="cap">Versal AI Edge camera and DPU reference designs</span></button><button class="part" role="tab" id="tab-bolt" aria-controls="p-bolt" aria-selected="false" tabindex="-1"><span class="num">XCAU15P</span><span class="cap">M.2 FPGA accelerator card, DDR4 and PCIe</span></button><button class="part" role="tab" id="tab-agilex" aria-controls="p-agilex" aria-selected="false" tabindex="-1"><span class="num">A5ED013B</span><span class="cap">Agilex 5 edge platform: chip, power and PCB planning</span></button><button class="part" role="tab" id="tab-sobel-fast" aria-controls="p-sobel-fast" aria-selected="false" tabindex="-1"><span class="num">XC7Z020</span><span class="cap">Real-time Sobel and FAST-9 on Zynq</span></button><button class="part" role="tab" id="tab-litex-soc" aria-controls="p-litex-soc" aria-selected="false" tabindex="-1"><span class="num">ECP5</span><span class="cap">Linux-capable RISC-V SoC in LiteX</span></button><button class="part" role="tab" id="tab-rv32i" aria-controls="p-rv32i" aria-selected="false" tabindex="-1"><span class="num">RV32I</span><span class="cap">RISC-V processor, single-cycle and 5-stage</span></button><button class="part" role="tab" id="tab-gdsii" aria-controls="p-gdsii" aria-selected="false" tabindex="-1"><span class="num">65 nm</span><span class="cap">RTL to GDSII on TSMC 65 nm</span></button><button class="part" role="tab" id="tab-fosssc" aria-controls="p-fosssc" aria-selected="false" tabindex="-1"><span class="num">FOSSSC</span><span class="cap">Open-source chip design cluster</span></button><button class="part" role="tab" id="tab-current" aria-controls="p-current" aria-selected="false" tabindex="-1"><span class="num">FPGA</span><span class="cap">Current research, work in progress</span></button>
   </div>
   <div class="panels">
     
-<article class="panel" role="tabpanel" id="p-versal-yolo" aria-labelledby="tab-versal-yolo" tabindex="0">
-  <div class="panel-head">
-    <p class="partno">TE0955</p>
-    <h3>INT8 object detection on Versal AI Edge</h3>
-    <dl class="meta">
-      <div><dt>Where</dt><dd>MSTronix with CITEC, Bielefeld University</dd></div>
-      <div><dt>When</dt><dd>Nov 2026 to now</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
-    </dl>
-  </div>
-  <div class="panel-body">
-    <p class="lede">I am measuring INT8 YOLO object detection on the AMD Versal AI Edge VE2302 and comparing it with the Kria KV260 and the Jetson Orin Nano, with the same models and the same test rules on each board. My own part is HLS pre- and post-processing blocks in the programmable logic next to the DPU, because the CPU side of the pipeline often takes as long as the DPU.</p>
-    <ul class="points"><li>Brought up the Trenz TE0955 board with our own PetaLinux image and DPU build (AMD&#x27;s DPUCV2DX8G IP, migrated from an earlier Versal design). AMD&#x27;s ResNet50 reference model runs on it.</li><li>Found the A72 cores running at about 477 MHz, well below the clock the system reported, and set them to 958 MHz through the device tree, inside AMD&#x27;s limit for this speed grade.</li><li>Set up the test method with the team: 100 warm-up and 800 measured frames, 5 runs per model, latency split into read, pre-processing, inference, decode and NMS, and accuracy on all 5,000 COCO val2017 images.</li><li>Next: YOLO runs on all three boards, the PL blocks, power and energy measurement, and the paper.</li></ul>
-    <p class="tools"><span>Tools</span> Vivado, PetaLinux, Vitis AI 3.5, Vitis HLS, C++, Python</p>
-  </div>
-  
-</article>
 <article class="panel" role="tabpanel" id="p-kv260" aria-labelledby="tab-kv260" tabindex="0">
   <div class="panel-head">
     <p class="partno">KV260</p>
@@ -219,6 +202,16 @@
     <p class="lede">A shared HPC cluster that gives students the full open-source flow for digital design: RTL, synthesis, verification and software. I helped build it as a junior research assistant, and the work became the FOSSSC paper.</p>
     <ul class="points"><li>Set up support for about 40 FPGA boards and several open RISC-V soft cores (PicoRV32, VexRiscv, Ibex, SERV).</li><li>Documented the path from core description (FuseSoC) through synthesis (Yosys) to bitstream and board.</li><li>The paper was presented in a community session at the AI for Good Global Summit in Geneva in July 2026.</li></ul>
     <p class="tools"><span>Tools</span> Yosys, OpenROAD, Verilator, FuseSoC, Linux</p>
+  </div>
+  
+</article>
+<article class="panel" role="tabpanel" id="p-current" aria-labelledby="tab-current" tabindex="0">
+  <div class="panel-head">
+    <p class="partno">FPGA</p>
+    <h3>Current research</h3>
+  </div>
+  <div class="panel-body">
+    <p class="lede">FPGA acceleration for object detection. Work in progress, details after publication.</p>
   </div>
   
 </article>
